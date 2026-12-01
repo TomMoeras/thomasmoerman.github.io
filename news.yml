@@ -13,9 +13,12 @@
 # a better sentence is wanted.
 
 auto_since: "2026-08"
-max_items: 8
+# The newest `max_items` entries are shown. Older ones sit behind a "Show older news" button.
+max_items: 10
 
 items:
+  - date: "2026-11"
+    text: "Contributed to the volunteer effort, organized by Rohan Arun, that used AI agents to verify and shorten the Lean proof of the Riemann hypothesis released by Levent Alpöge. The effort was [featured in Science](https://www.science.org/content/article/inside-global-effort-make-sense-ai-s-massive-riemann-proof). Projects on GitHub: [alpoge-rh-replay](https://github.com/rohanarun/alpoge-rh-replay) and [riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)."
   - date: "2026-10"
     text: "Research stay at Transducens, Universitat d'Alacant, opened with a kickoff talk, [Fuzzy Matches and Synthetic Data for Machine Translation](talks/alicante-2026/)."
   - date: "2026-10"
@@ -41,3 +44,18 @@ items:
   - date: "2026-03"
     pub: 2026-clinj-grading
     text: "Our [study on fuzzy retrieval for automated grading](publications/2026-clinj-grading.qmd) appeared in the Computational Linguistics in the Netherlands Journal."
+  - date: "2025-11"
+    text: "Gave two guest lectures in the Machine Translation course at Ghent University, on [neural machine translation](talks/nmt-presentation.pdf) and [LLMs in translation](talks/llm-translation.pdf). Slides and notebooks are on the [Talks](talks.qmd) page."
+  - date: "2025-06"
+    pub: 2025-pslt
+    text: "Presented our [PSLT 2025 paper](publications/2025-pslt.qmd) on machine translation for scientific literature, which combines topic filtering with fuzzy match augmentation."
+  - date: "2025-05"
+    text: "Presented our work on [fuzzy match augmentation with synthetic data](publications/2024-pbml.qmd) at NITS 2025."
+  - date: "2025-04"
+    text: "Gave a workshop on [high-performance computing for NLP](talks/hpc-workshop.pdf) at Ghent University."
+  - date: "2024-12"
+    pub: 2024-pbml
+    text: "Our [article on synthetic data for fuzzy match augmented neural machine translation](publications/2024-pbml.qmd) appeared in the Prague Bulletin of Mathematical Linguistics."
+  - date: "2024-06"
+    pub: 2024-kemt
+    text: "Our [KeMT 2024 paper](publications/2024-kemt.qmd), a preliminary study of synthetic monolingual data for fuzzy match augmentation in neural machine translation, appeared at the Knowledge-Enhanced Machine Translation workshop at EAMT 2024."

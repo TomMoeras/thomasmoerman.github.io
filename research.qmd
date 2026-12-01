@@ -28,6 +28,14 @@ A separate line evaluates computational construction grammars on semantic frame 
 
 [See all construction grammar publications](publications/index.html?category=Construction%20Grammar)
 
+## Auto-research {#auto-research}
+
+In auto-research, many AI agents work in parallel on research tasks whose results can be checked automatically, while people define the tasks and review the outcome. Formal mathematics in Lean suits this well, because the proof checker verifies every contribution.
+
+So far I have contributed to one such project. In November 2026 I joined the volunteer effort, organized by Rohan Arun, that used AI agents to verify and shorten the Lean proof of the Riemann hypothesis released by Levent Alpöge. The effort was [featured in Science](https://www.science.org/content/article/inside-global-effort-make-sense-ai-s-massive-riemann-proof).
+
+[alpoge-rh-replay on GitHub](https://github.com/rohanarun/alpoge-rh-replay) · [riemann-hypothesis on GitHub](https://github.com/leanprover-community/riemann-hypothesis)
+
 ## Infrastructure and compute
 
 Across these areas I work with retrieval and similarity search, synthetic data generation, parameter-efficient fine-tuning, and large-scale training and inference.

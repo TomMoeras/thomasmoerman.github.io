@@ -121,6 +121,30 @@ h2 {
   margin-right: 0.45rem;
 }
 
+// Home News: older items slide open under a "Show older news" button (scripts/gen_news.py)
+.news > ul { margin-bottom: 0; }
+.news-older {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.35s ease, opacity 0.35s ease;
+}
+.news-older > ul { overflow: hidden; min-height: 0; margin-bottom: 0; }
+.news-older.collapsed { grid-template-rows: 0fr; opacity: 0; }
+.news-more {
+  margin: 0.6rem 0 0 0;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid #DEE2E6;
+  border-radius: 1rem;
+  background: #fff;
+  color: $primary;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.news-more:hover { background: #E8F0FE; }
+.news-more:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(30, 100, 200, 0.35); }
+@media (prefers-reduced-motion: reduce) { .news-older { transition: none; } }
+
 // Figure strip on publication pages (filled by _includes/figstrip.html)
 .figstrip {
   position: relative;

@@ -65,11 +65,45 @@ for path in sorted(glob.glob(os.path.join(PUB_DIR, "*.qmd"))):
     entries.append({"date": date[:7], "text": text + "."})
 
 entries.sort(key=lambda entry: sort_key(entry["date"]), reverse=True)
-entries = entries[: int(config.get("max_items", 6))]
+visible = int(config.get("max_items", 10))
 
-lines = [f"- [{month_year(entry['date'])}]{{.item-date}} {entry['text']}"
-         for entry in entries]
-content = "\n".join(lines) + "\n"
+
+def bullets(items):
+    return "\n".join(f"- [{month_year(entry['date'])}]{{.item-date}} {entry['text']}"
+                     for entry in items)
+
+
+# The newest `visible` entries are shown. Any older ones go into a .news-older block that
+# NEWS_TOGGLE collapses behind a "Show older news" button (left expanded without JavaScript).
+NEWS_TOGGLE = """```{=html}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const older = document.querySelector('.news-older');
+  if (!older) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'news-more';
+  btn.setAttribute('aria-controls', 'news-older');
+  const set = open => {
+    older.classList.toggle('collapsed', !open);
+    older.inert = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Show less' : 'Show older news';
+  };
+  btn.addEventListener('click', () => set(older.classList.contains('collapsed')));
+  older.after(btn);
+  set(false);
+});
+</script>
+```"""
+
+parts = ["::: {.news}", bullets(entries[:visible])]
+if len(entries) > visible:
+    parts += ["", "::: {#news-older .news-older}", bullets(entries[visible:]), ":::"]
+parts += [":::"]
+if len(entries) > visible:
+    parts += ["", NEWS_TOGGLE]
+content = "\n".join(parts) + "\n"
 
 existing = None
 if os.path.exists(OUT):

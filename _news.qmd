@@ -1,3 +1,5 @@
+::: {.news}
+- [November 2026]{.item-date} Contributed to the volunteer effort, organized by Rohan Arun, that used AI agents to verify and shorten the Lean proof of the Riemann hypothesis released by Levent Alpöge. The effort was [featured in Science](https://www.science.org/content/article/inside-global-effort-make-sense-ai-s-massive-riemann-proof). Projects on GitHub: [alpoge-rh-replay](https://github.com/rohanarun/alpoge-rh-replay) and [riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis).
 - [October 2026]{.item-date} Research stay at Transducens, Universitat d'Alacant, opened with a kickoff talk, [Fuzzy Matches and Synthetic Data for Machine Translation](talks/alicante-2026/).
 - [October 2026]{.item-date} Presented [ContraGAND](publications/2026-emnlp-contragand.qmd), a contrastive corpus for gender ambiguity detection, as a [poster](posters/2026-emnlp-contragand-poster.pdf) at EMNLP 2026 in Budapest. The paper is in the [ACL Anthology](https://aclanthology.org/2026.emnlp-main.485/), with the dataset, models and a demo on [Hugging Face](https://huggingface.co/collections/TomMoeras/contragand).
 - [October 2026]{.item-date} Our [WMT 2026 submission](publications/2026-wmt-sorbian.qmd) for multitask Sorbian NLP won the Sorbian track at the Conference on Machine Translation (WMT), where we presented it as a [poster](posters/2026-wmt-sorbian-poster.pdf) in Budapest.
@@ -6,3 +8,36 @@
 - [July 2026]{.item-date} Taught the five-day Introduction to Python module at the MILS summer school (Methods in Language Sciences), Ghent University.
 - [June 2026]{.item-date} Presented our [EAMT 2026 paper](publications/2026-eamt.qmd) on machine translation in the asylum context, shortlisted for a best-paper award.
 - [May 2026]{.item-date} [ShAnEL-2](publications/2026-lrec-shanel.qmd), our multilingual short-answer grading dataset, was accepted at LREC 2026.
+- [March 2026]{.item-date} Our [study on fuzzy retrieval for automated grading](publications/2026-clinj-grading.qmd) appeared in the Computational Linguistics in the Netherlands Journal.
+
+::: {#news-older .news-older}
+- [November 2025]{.item-date} Gave two guest lectures in the Machine Translation course at Ghent University, on [neural machine translation](talks/nmt-presentation.pdf) and [LLMs in translation](talks/llm-translation.pdf). Slides and notebooks are on the [Talks](talks.qmd) page.
+- [June 2025]{.item-date} Presented our [PSLT 2025 paper](publications/2025-pslt.qmd) on machine translation for scientific literature, which combines topic filtering with fuzzy match augmentation.
+- [May 2025]{.item-date} Presented our work on [fuzzy match augmentation with synthetic data](publications/2024-pbml.qmd) at NITS 2025.
+- [April 2025]{.item-date} Gave a workshop on [high-performance computing for NLP](talks/hpc-workshop.pdf) at Ghent University.
+- [December 2024]{.item-date} Our [article on synthetic data for fuzzy match augmented neural machine translation](publications/2024-pbml.qmd) appeared in the Prague Bulletin of Mathematical Linguistics.
+- [June 2024]{.item-date} Our [KeMT 2024 paper](publications/2024-kemt.qmd), a preliminary study of synthetic monolingual data for fuzzy match augmentation in neural machine translation, appeared at the Knowledge-Enhanced Machine Translation workshop at EAMT 2024.
+:::
+:::
+
+```{=html}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const older = document.querySelector('.news-older');
+  if (!older) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'news-more';
+  btn.setAttribute('aria-controls', 'news-older');
+  const set = open => {
+    older.classList.toggle('collapsed', !open);
+    older.inert = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Show less' : 'Show older news';
+  };
+  btn.addEventListener('click', () => set(older.classList.contains('collapsed')));
+  older.after(btn);
+  set(false);
+});
+</script>
+```

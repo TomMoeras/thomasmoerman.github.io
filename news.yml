@@ -14,7 +14,7 @@
 
 auto_since: "2026-08"
 # The newest `max_items` entries are shown. Older ones sit behind a "Show older news" button.
-max_items: 10
+max_items: 6
 
 items:
   - date: "2026-11"
